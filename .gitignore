@@ -1,0 +1,39 @@
+# .gitignore
+# Files that should NOT be committed to Git
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environment — NEVER commit this (huge, machine-specific)
+venv/
+env/
+.venv/
+
+# Test reports — auto-generated, don't clutter the repo
+reports/*.html
+reports/*.log
+reports/screenshots/
+# Keep the reports/ folder itself tracked (via .gitkeep)
+!reports/.gitkeep
+
+# IDE settings
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Webdriver binaries (auto-downloaded by webdriver-manager)
+.wdm/
+chromedriver
+geckodriver

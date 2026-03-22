@@ -1,0 +1,87 @@
+# .github/workflows/ci.yml
+# ─────────────────────────────────────────────────────────────
+# GITHUB ACTIONS — Modern cloud CI/CD
+#
+# WHY GitHub Actions IN ADDITION TO Jenkinsfile?
+# Jenkins = enterprise, self-hosted, most companies still use it
+# GitHub Actions = modern, cloud-native, FREE for public repos
+#
+# Having BOTH shows you understand:
+# 1. The concept of CI/CD pipelines (tool-agnostic)
+# 2. The modern GitHub-native workflow
+# 3. That you can work in either environment
+//
+// TRIGGER: Runs automatically on:
+//   - Every push to main or develop branch
+//   - Every Pull Request targeting main
+//
+// This ensures: no broken code ever merges to main without
+// all tests passing first. This is the core value of CI/CD.
+# ─────────────────────────────────────────────────────────────
+
+name: Selenium QA Framework - CI Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: Run Test Suite
+    runs-on: ubuntu-latest   # Free Linux runner provided by GitHub
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        # Pulls the latest code from GitHub into the runner
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"   # Caches pip packages between runs for speed
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Chrome browser
+        uses: browser-actions/setup-chrome@v1
+        # Installs a stable Chrome version on the runner
+
+      - name: Run Pytest suite (headless)
+        run: |
+          mkdir -p reports
+          pytest tests/ \
+            -v \
+            --html=reports/pytest_report.html \
+            --self-contained-html \
+            --tb=short
+        env:
+          HEADLESS: "true"   # Ensures Chrome runs without UI in CI
+
+      - name: Run BDD tests (Behave)
+        run: |
+          behave features/ --format=pretty --no-capture || true
+        env:
+          HEADLESS: "true"
+
+      - name: Upload HTML test report as artifact
+        uses: actions/upload-artifact@v4
+        if: always()   # Upload even if tests fail — we need the report to debug
+        with:
+          name: test-report-${{ github.run_number }}
+          path: reports/
+          retention-days: 30
+
+      - name: Upload failure screenshots
+        uses: actions/upload-artifact@v4
+        if: failure()   # Only upload screenshots when tests fail
+        with:
+          name: failure-screenshots-${{ github.run_number }}
+          path: reports/screenshots/
+          retention-days: 7

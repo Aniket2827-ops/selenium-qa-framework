@@ -1,0 +1,4 @@
+# This file keeps the reports/ directory tracked by Git.
+# The actual report files are ignored (see .gitignore).
+# When someone clones the repo, this empty folder exists
+# so pytest can immediately write reports here without errors.
