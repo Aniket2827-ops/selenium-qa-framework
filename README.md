@@ -155,4 +155,4 @@ This project directly demonstrates:
 ## 👤 Author
 
 **Aniket Srivastava** — QA / SDET Engineer  
-[LinkedIn](https://linkedin.com/in/aniket-srivastava) | [Portfolio](https://your-portfolio.com)
+[LinkedIn](https://www.linkedin.com/in/aniket-srivastava-619475223/) | [Portfolio](https://aniket-2827.netlify.app/)
