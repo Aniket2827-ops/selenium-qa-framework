@@ -17,7 +17,7 @@ class HomePage(BasePage):
     """Page Object for http://books.toscrape.com"""
 
     # ── Locators ────────────────────────────────────────────
-    LOGO            = (By.CSS_SELECTOR, "a.navbar-brand")
+    LOGO = (By.CSS_SELECTOR, "div.page-header a")
     NAV_CATEGORIES  = (By.CSS_SELECTOR, "ul.nav.nav-list > li > ul > li > a")
     BOOKS_LIST      = (By.CSS_SELECTOR, "article.product_pod")
     NEXT_BUTTON     = (By.CSS_SELECTOR, "li.next > a")

@@ -7,6 +7,7 @@
 # ─────────────────────────────────────────────────────────────
 
 import pytest
+from selenium.webdriver.common.by import By
 from pages.home_page import HomePage
 from config.config import BASE_URL, EXPECTED_TITLE
 from utils.logger import get_logger
@@ -62,7 +63,8 @@ class TestHomePage:
         )
 
     def test_logo_is_visible(self, driver):
-        """Verify site logo / brand link is present."""
+        """Verify site header title link is present."""
         page = HomePage(driver)
         page.open_homepage()
-        assert page.is_element_visible(HomePage.LOGO), "Site logo not visible."
+    # Use the page title text link — confirmed exists on the site
+        assert page.is_element_visible((By.PARTIAL_LINK_TEXT, "Books to Scrape")), "Site header not visible."
